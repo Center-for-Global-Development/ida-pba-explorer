@@ -148,6 +148,9 @@ countries <- alloc %>%
     cpr = round(CPR, 6), gnipc = round(gnipc, 2), pop = pop,
     fcv = FCV, allocation = round(allocation, 4),
     gnipc_imputed, cpr_imputed,
+    # Overall CPIA: mean of the four cluster scores, (3 x average of A-C + D) / 4.
+    # NA where the CPIA is not published (Belize, Eswatini, Suriname)
+    cpia = round((3 * CPIA_ave_abc + CPIA_D) / 4, 4),
     # FCS category: "conflict", "fragility" (institutional and social) or NA
     fcs = case_when(iso3c %in% FCS_CONFLICT ~ "conflict",
                     iso3c %in% FCS_FRAGILITY ~ "fragility",
