@@ -17,6 +17,8 @@ Two scenario buttons sit under the controls. "FY25 formula" resets every control
 
 It shows which countries gain and lose compared with the FY25 formula, plotted against GNI per capita, CPR or poverty. It also shows how the correlation between allocation per person and the poverty rate changes, for four measures: the formula only, + FCV, + base, and + FCV + base. Finally, it shows the share of the total allocation going to fragile and conflict-affected situations (FCS), in total and for the list's two categories.
 
+It also shows the average GNI per capita and average CPIA score of recipients, weighted by each country's share of the total allocation (formula + base + FCV), and how they change from FY25. Countries excluded by a cutoff get zero weight. CPIA is the overall score, (3 × average of clusters A–C + cluster D) / 4. Belize, Eswatini and Suriname have no published CPIA and are left out of the CPIA average.
+
 **Tab 2: Change a country's data.** Users change one country's GNI per capita (multiplicative) or CPR (additive). The tool shows the effect on its allocation, and the change in the other variable that would have the same effect. This uses either the FY25 formula or the user's tab 1 settings. The GNI per capita multiplier runs from ×0.25 to ×20.
 
 Three scenario buttons reproduce the blog post's Ghana examples. Each selects Ghana and sets one change, leaving the formula choice as it is:
@@ -57,7 +59,7 @@ Small states are worth keeping in mind. The base allocation gives very small cou
 
 | Data | Source | Notes |
 |---|---|---|
-| CPR, CPIA, PPR, population, GNI per capita, allocations | World Bank, IDA FY25 allocations table (Tables 1–2), `data/raw/FY25-Allocations-Table.xlsx`, sheet `forR` | SDR million |
+| CPR, CPIA, PPR, population, GNI per capita, allocations | World Bank, IDA FY25 allocations table (Tables 1–2), `data/raw/FY25-Allocations-Table.xlsx`, sheet `forR` | SDR million. Overall CPIA is computed in `scripts/prepare-data.R` from the cluster scores |
 | FCV allocations | [IDA FY25 Board paper, p. 21](https://documents1.worldbank.org/curated/en/099121925154535548/pdf/BOSIB-9e75e5f3-f967-4e77-804b-c17a0489b8f5.pdf#page=21) | Hard-coded in `scripts/prepare-data.R` |
 | Fragile and conflict-affected situations | [World Bank FCS lists, FY06–FY26](https://thedocs.worldbank.org/en/doc/aa5bc1b55f2c7d72c157de331ab71f30-0090082026/original/C2-FCSList-FY06toFY26.pdf), FY25 list (p. 2) | ISO3 codes hard-coded in `scripts/prepare-data.R`. 29 of the 74 modelled countries are on it (15 conflict, 14 institutional and social fragility) |
 | Poverty headcount | [World Bank Poverty and Inequality Platform](https://pip.worldbank.org) API, 2025, $3.00/day (2021 PPP), national, `fill_gaps=true` | All are nowcasts; some extrapolate from old surveys. CC BY 4.0 |

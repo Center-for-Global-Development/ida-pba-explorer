@@ -238,3 +238,16 @@ td.muted { color: var(--cgd-teal-gray); }
 .corr-table span.muted { display: block; color: var(--cgd-dark-gray); font-size: 0.85em; white-space: nowrap; }
 .table-x { overflow-x: auto; max-width: 40rem; }
 .table-x .corr-table { margin-top: 0.75rem; }
+
+/* ---- Average recipient cards ---- */
+.avg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 1.5rem; margin-top: 0.75rem; max-width: 48rem; }
+.avg-card { border-top: 3px solid var(--cgd-light-teal); padding-top: 0.5rem; display: grid; gap: 0.3rem; }
+.avg-label { font-weight: 700; color: var(--cgd-teal); }
+.avg-row { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+.avg-key { color: var(--cgd-dark-gray); font-size: 0.9rem; }
+.avg-val { color: var(--cgd-teal-black); }
+.avg-val.strong { font-weight: 700; font-size: 1.15rem; }
+.avg-val.up, .avg-val.down { font-weight: 600; }
+/* Neutral colour: higher or lower is not good or bad in itself */
+.avg-val.up, .avg-val.down { color: var(--cgd-teal-black); }
+.avg-val.muted { color: var(--cgd-teal-gray); }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IDA Allocation Formula Explorer</title>
   <link rel="stylesheet" href="https://use.typekit.net/ymp6ujv.css">
-  <link rel="stylesheet" href="css/styles.css?v=202611091158">
+  <link rel="stylesheet" href="css/styles.css?v=202612041238">
   <script>
     // Opened directly rather than embedded in an iframe: add page spacing
     if (window.self === window.top) document.documentElement.classList.add('standalone');
@@ -120,6 +120,14 @@
       the other listed economies are not funded through IDA's performance-based allocation. FCV allocations are held fixed and countries excluded by a cutoff count as zero.
       Source: <a href="https://thedocs.worldbank.org/en/doc/aa5bc1b55f2c7d72c157de331ab71f30-0090082026/original/C2-FCSList-FY06toFY26.pdf" id="fcs-source" target="_blank" rel="noopener noreferrer">World Bank FCS lists</a>.</p>
 
+    <h2>How rich and how well governed is the average recipient?</h2>
+    <p class="lede">Average GNI per capita and average CPIA score of recipient countries, weighted by their share of the total allocation:
+      the income and governance score behind the average SDR of IDA money.</p>
+    <div class="avg-cards" id="avg-cards" aria-live="polite"></div>
+    <p class="note">Weighted by each country's total allocation (formula + base + FCV); countries excluded by a cutoff get zero weight.
+      CPIA is the overall score, the mean of its four clusters: (3 &times; average of clusters A&ndash;C + cluster D) / 4.
+      Belize, Eswatini and Suriname have no published CPIA and are left out of the CPIA average.</p>
+
     <h2>All countries</h2>
     <div class="row-actions" style="margin: 0 0 0.75rem">
       <button type="button" class="btn" id="download">Download results (CSV)</button>
@@ -195,12 +203,12 @@
 </div>
 
 <script>window.CGD_INTERACTIVE_NAME = 'ida-pba-explorer';</script>
-<script src="tracking.js?v=202611091158"></script>
+<script src="tracking.js?v=202612041238"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
         integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4"
         crossorigin="anonymous"></script>
-<script src="js/model.js?v=202611091158"></script>
-<script src="js/app.js?v=202611091158"></script>
+<script src="js/model.js?v=202612041238"></script>
+<script src="js/app.js?v=202612041238"></script>
 
 <!-- CGD iframe resize (embed side) -->
 <script>

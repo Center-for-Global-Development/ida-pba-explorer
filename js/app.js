@@ -252,6 +252,7 @@
     updateMovers(R);
     updateCorr();
     updateFcs();
+    updateAverages();
     updateTable(R);
     if (tab2.basis === 'mine') updateCountry();
   }
@@ -556,6 +557,41 @@
         `<td>${fmt(before[k].share)}% <span class="muted">(SDR ${fmt(before[k].amount, 0)}m)</span></td>` +
         `<td>${fmt(after[k].share)}% <span class="muted">(SDR ${fmt(after[k].amount, 0)}m)</span></td>` +
         `<td class="${cls}">${fmtSigned(d)}</td></tr>`;
+    }).join('');
+  }
+
+  // ------------------------------------------------------------------ tab 1: average recipient
+
+  // Allocation-weighted average of a country attribute, skipping countries where it is missing
+  function weightedAverage(results, get) {
+    let num = 0, den = 0;
+    results.forEach((r, i) => {
+      const v = get(C[i]);
+      if (v == null) return;
+      num += r.alloc * v;
+      den += r.alloc;
+    });
+    return num / den;
+  }
+
+  const AVERAGES = [
+    { label: 'Average GNI per capita', get: c => c.gnipc, fmt: v => fmtUsd(v),
+      change: (a, b) => `${fmtSigned(a - b, 0).replace(/^([+−]?)/, '$1$')} (${fmtSigned((a / b - 1) * 100)}%)` },
+    { label: 'Average CPIA score', get: c => c.cpia, fmt: v => v.toFixed(3),
+      change: (a, b) => fmtSigned(a - b, 3) }
+  ];
+
+  function updateAverages() {
+    $('avg-cards').innerHTML = AVERAGES.map(m => {
+      const before = weightedAverage(baseline, m.get), after = weightedAverage(current, m.get);
+      const same = Math.abs(after / before - 1) < 1e-6;
+      const cls = same ? 'muted' : after > before ? 'up' : 'down';
+      return `<div class="avg-card">
+        <div class="avg-label">${m.label}</div>
+        <div class="avg-row"><span class="avg-key">FY25 formula</span><span class="avg-val">${m.fmt(before)}</span></div>
+        <div class="avg-row"><span class="avg-key">Your settings</span><span class="avg-val strong">${m.fmt(after)}</span></div>
+        <div class="avg-row"><span class="avg-key">Change</span><span class="avg-val ${cls}">${same ? 'no change' : m.change(after, before)}</span></div>
+      </div>`;
     }).join('');
   }
 
